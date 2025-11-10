@@ -2,6 +2,50 @@
 
 ## Latest Changes (Current Session)
 
+### Implemented Speech-to-Text Page with Whisper-base Model
+
+**Date**: Current session  
+**Files Modified**:
+
+- `package.json` (Line 62) - Added @huggingface/transformers dependency
+- `next.config.ts` (Lines 4-11) - Added webpack config to exclude Node.js modules for browser bundling
+- `src/app/speech-to-text/worker.ts` (Lines 1-70) - Created Web Worker for Whisper-base model inference
+- `src/app/speech-to-text/page.tsx` (Lines 1-200) - Created speech-to-text page with microphone recording
+
+**Changes Made**:
+
+1. **Transformers.js Integration**: 
+   - Installed @huggingface/transformers package for client-side ML inference
+   - Configured Next.js webpack to exclude Node.js-specific modules (sharp, onnxruntime-node) for browser compatibility
+
+2. **Web Worker Implementation**:
+   - Created worker.ts with PipelineSingleton pattern for lazy model loading
+   - Uses Xenova/whisper-base model for speech-to-text transcription
+   - Handles model loading progress and error states
+   - Processes Float32Array audio data with 16kHz sample rate
+
+3. **Speech-to-Text Page**:
+   - Client-side microphone recording using MediaRecorder API
+   - Real-time audio capture and processing
+   - Web Audio API integration for audio format conversion
+   - Progress indicator for model loading
+   - Transcript display with clear functionality
+   - Error handling for microphone permissions and processing failures
+   - TypeScript types for all interfaces (no any/undefined)
+
+**Key Features**:
+- Client-side inference (no server required)
+- Non-blocking Web Worker architecture
+- Real-time microphone recording
+- Model loading progress tracking
+- Error handling and user feedback
+- Clean UI with Tailwind CSS and Radix UI components
+
+**Technical Details**:
+- Model: Xenova/whisper-base (multilingual)
+- Audio format: WebM → Float32Array (16kHz sample rate)
+- Architecture: Web Worker for model inference, main thread for UI
+
 ### Fixed 404 Error for /api/dial112/stream Endpoint
 
 **Date**: Current session  
