@@ -2,6 +2,29 @@
 
 ## Latest Changes (Current Session)
 
+### Fixed 404 Error for /api/dial112/stream Endpoint
+
+**Date**: Current session  
+**Files Modified**:
+
+-   `src/app/api/dial112/stream/route.ts` (Lines 1-123) - Created new streaming endpoint for dial112 data using Server-Sent Events (SSE)
+
+**Changes Made**:
+
+1. **Created Missing Stream Route**: Added `/api/dial112/stream` endpoint that was being called but didn't exist, causing 404 errors
+2. **SSE Streaming Implementation**: Implemented Server-Sent Events streaming similar to `/api/accidents/stream`:
+   - Reads `dial112.csv` file line by line using readline
+   - Streams each row as SSE events with `event: row` and JSON payload
+   - Sends `event: done` when stream completes
+   - Handles client disconnection gracefully
+   - Validates coordinates before streaming (skips invalid rows)
+3. **Type Safety**: Used `Dial112Row` interface matching the expected `Dial112Call` format from `externalApi.ts`
+4. **Error Handling**: Added file existence check, proper error responses, and stream error handling
+
+**Issue Resolved**: The code in `externalApi.ts` was calling `streamDial112Calls()` which attempted to connect to `/api/dial112/stream`, but this route didn't exist, causing 404 errors. The new route now provides streaming functionality for dial112 emergency call data.
+
+**Last Commit**: 72ce076 - done project
+
 ### Implemented Procession Routes Panel
 
 **Date**: Current session  
